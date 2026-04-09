@@ -1,0 +1,18 @@
+name: hygiene
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  basic-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate version file exists
+        run: test -f .neurali/version.json
+      - name: Validate model routing file exists
+        run: test -f .neurali/model-routing.json
+      - name: Validate README exists
+        run: test -f README.md

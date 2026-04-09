@@ -1,0 +1,22 @@
+{
+  "feature": "example-feature",
+  "mode": "manual-model-checkpoint",
+  "entries": [
+    {
+      "stage_name": "initial-discovery",
+      "task_tier": "light",
+      "suggested_model_profile": "economy-fast",
+      "suggested_model_label": "small-mini-or-equivalent-available-model",
+      "reason_for_suggestion": "descoberta factual inicial, inventario de estrutura e leitura de configuracoes com baixo custo e boa confiabilidade",
+      "premium_required": false,
+      "economy_viable": true,
+      "checkpoint_presented": true,
+      "user_response": "aguardando resposta do usuario",
+      "user_confirmed_model_change": false,
+      "user_kept_current_model": false,
+      "operator_action_required": true,
+      "notes": "o Neurali nao troca o modelo sozinho; a troca, se desejada, e manual",
+      "recorded_at": "2026-04-09T00:00:00Z"
+    }
+  ]
+}

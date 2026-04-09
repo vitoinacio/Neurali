@@ -1,0 +1,9 @@
+{
+  "name": "neurali",
+  "version": "1.0.5v",
+  "release_channel": "alpha",
+  "runtime": "copilot-first",
+  "protocol": "approval-first-governed-orchestration",
+  "model_policy_default": "manual-model-checkpoint",
+  "discovery_profile_default": "economy-fast"
+}

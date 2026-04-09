@@ -1,0 +1,15 @@
+{
+  "mode": "tracked",
+  "description": "Por padrao, os arquivos do Neurali ficam versionados no repositorio.",
+  "options": {
+    "tracked": "Versiona tudo do Neurali no commit.",
+    "ignored": "Mantem tudo do Neurali fora do Git via .gitignore.",
+    "hybrid": "Versiona regras oficiais e ignora memoria, sessoes e artefatos volateis."
+  },
+  "tracked": [
+    ".neurali/",
+    "docs/.neurali/",
+    "docs/_memory/"
+  ],
+  "ignored": []
+}
