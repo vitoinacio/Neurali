@@ -1,10 +1,22 @@
 # Approval Contract
 
+## O que e pra fazer
+[texto]
+
+## Por que fazer
+[texto]
+
 ## Pedido entendido
 [texto]
 
 ## Objetivo
 [texto]
+
+## Etapas propostas
+1. etapa
+
+## Camadas propostas
+- camada
 
 ## O que sera feito
 - item
@@ -30,7 +42,9 @@
 ## Arquivos protegidos
 - path/b
 
-## Acoes proibidas
+## Regras inviolaveis
+- nao usar `any` sem permissao
+- nao usar `style` inline sem permissao
 - nao alterar dependencias
 - nao alterar configs globais
 - nao renomear arquivos

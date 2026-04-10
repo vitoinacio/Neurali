@@ -1,0 +1,12 @@
+{
+  "name": "base",
+  "description": "Baseline agent workflow and governance pack.",
+  "rules": [
+    "approval-first",
+    "checkpoint-before-write",
+    "request-refinement-required",
+    "layered-execution-required-for-non-trivial-work",
+    "no-any-by-default",
+    "no-inline-style-by-default"
+  ]
+}

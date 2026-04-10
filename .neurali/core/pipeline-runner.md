@@ -1,42 +1,68 @@
 # Neurali Pipeline Runner
 
-## Pipeline padrao
+## Pipeline padrao por input
 1. GATE-0 Contexto minimo
 2. GATE-0B Descoberta ou fundacao concluida
 3. GATE-1 Interpretation Gate
-4. GATE-1B Change Impact Analysis
-5. GATE-1C Approval Contract
-6. GATE-M1 Classificacao da etapa
-7. GATE-M2 Checkpoint manual de modelo
-8. GATE-M3 Auditoria da decisao de modelo
-9. Planejamento restrito
-10. Aprovacao humana
-11. GATE-2 Scope Guard
-12. Preparacao de execucao
-13. GATE-M1 Classificacao da etapa de execucao
-14. GATE-M2 Checkpoint manual de modelo
-15. GATE-M3 Auditoria da decisao de modelo
-16. Execucao
-17. GATE-3 Qualidade minima
-18. Revisao
-19. GATE-4 Aderencia ao pedido
-20. Documentacao e handoff
-21. GATE-5 Continuidade
+4. GATE-1A Request Refinement
+5. GATE-1B Task Breakdown
+6. GATE-1C Layered Workflow Plan
+7. GATE-1D Change Impact Analysis
+8. GATE-1E Approval Contract
+9. GATE-M1 Classificacao da etapa
+10. GATE-M2 Checkpoint manual de modelo
+11. GATE-M3 Auditoria da decisao de modelo
+12. Planejamento restrito
+13. Aprovacao humana
+14. GATE-2 Scope Guard
+15. GATE-2B Diff Contract Check
+16. Preparacao de execucao
+17. Execucao em camadas
+18. GATE-3 Qualidade minima
+19. Revisao
+20. GATE-4 Aderencia ao pedido
+21. Documentacao e handoff
+22. GATE-5 Continuidade
 
 ## Leitura obrigatoria da session antes de agir
-1. `docs/.neurali/sessions/{feature}/context.md`
-2. `docs/.neurali/sessions/{feature}/approval.md`
-3. `docs/.neurali/sessions/{feature}/state.json`
-4. `docs/.neurali/sessions/{feature}/handoff.md`
-5. `docs/.neurali/sessions/{feature}/plan.md`
-6. `docs/.neurali/sessions/{feature}/model-routing-audit.json`
+1. `docs/.neurali/sessions/{feature}/session-index.md` quando existir
+2. `docs/.neurali/sessions/{feature}/context.md`
+3. `docs/.neurali/sessions/{feature}/approval.md`
+4. `docs/.neurali/sessions/{feature}/state.json`
+5. `docs/.neurali/sessions/{feature}/handoff.md`
+6. `docs/.neurali/sessions/{feature}/plan.md`
+7. `docs/.neurali/sessions/{feature}/model-routing-audit.json`
 
 ## Interpretation Gate
 Antes de planejar ou executar, o agente deve deixar explicito:
 - o que o usuario pediu
+- por que isso deve ser feito
 - o que nao pediu
 - o que esta ambiguo
 - o que e proibido
+
+## Request Refinement
+Antes do contrato, o agente deve:
+- refinar o pedido para linguagem tecnica clara
+- remover generalidades e transformar em intencao verificavel
+- explicitar pressupostos
+
+## Task Breakdown
+Antes da aprovacao humana, o agente deve quebrar a tarefa em:
+- etapas
+- subtarefas
+- dependencias entre etapas
+- checkpoints intermediarios se a execucao for longa
+
+## Layered Workflow Plan
+Se a tarefa nao for trivial, o agente deve separar em camadas, por exemplo:
+- descoberta
+- preparacao
+- dominio/logica
+- interface
+- integracao
+- validacao
+- documentacao
 
 ## Change Impact Analysis
 Antes da aprovacao humana, o agente deve prever:
@@ -48,34 +74,15 @@ Antes da aprovacao humana, o agente deve prever:
 - riscos por arquivo
 - validacao por arquivo ou grupo
 
-## GATE-M1 Classificacao da etapa
-Antes de planejar ou executar, o agente deve registrar:
-- stage_name
-- task_tier
-- natureza da etapa
-- risco
-- volume de contexto
-
-## GATE-M2 Checkpoint manual de modelo
-Antes de continuar a etapa, o agente deve declarar:
-- suggested_model_profile
-- suggested_model_label
-- reason_for_suggestion
-- premium_required
-- economy_viable
-- que o Neurali nao troca o modelo sozinho
-- que a troca, quando desejada, deve ser manual pelo usuario
-
-Sem resposta explicita do usuario, a etapa fica bloqueada.
-
-## GATE-M3 Auditoria da decisao de modelo
-Depois da resposta do usuario e antes da continuidade, registrar:
-- checkpoint_presented
-- user_response
-- user_confirmed_model_change
-- user_kept_current_model
-- operator_action_required
-- notes
+## Checkpoint obrigatorio antes de qualquer escrita
+O checkpoint deve sempre mostrar:
+- o que e pra fazer
+- por que fazer
+- impacto
+- arquivos que vao ser modificados
+- riscos
+- o que nao deve ser feito
+- regras inviolaveis
 
 ## Preparacao de execucao
 Antes da execucao, verificar se ha `execucao pesada`.
@@ -84,9 +91,10 @@ Se houver:
 - dividir em camadas
 - definir retries = 2
 - definir fallback resumido
+- reavaliar a classificacao de modelo por etapa
 
 ## Regra
 Qualquer falha bloqueia o fluxo e exige correcao, novo checkpoint ou nova aprovacao.
 
 ## Regra critica
-Sem `approval_status = approved`, `task_status = approved_for_execution` e `model_checkpoint_status = cleared`, nenhuma escrita e permitida.
+Sem `approval_status = approved`, `task_status = approved_for_execution` e checkpoint de modelo respondido para a etapa atual, nenhuma escrita e permitida.

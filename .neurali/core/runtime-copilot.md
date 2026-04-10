@@ -1,49 +1,48 @@
-# Neurali Copilot Runtime
+# Runtime Copilot
 
-## Adaptacoes
-- comandos sao acionados por mensagem ou comentario
-- checkpoint e sempre textual
-- aprovacao e sempre explicita no chat
-- decisoes sao listadas numericamente
-- estado e mantido em arquivos da session e docs/.neurali
-- checkpoint de modelo e obrigatorio por etapa quando a politica exigir
+## Objetivo
+Padronizar o comportamento operacional do Neurali em hosts como Claude Code, Cursor, VS Code, OpenCode, Antigravity e Trae sem prometer automacao de troca de modelo.
 
-## UX recomendada para o Copilot
-Para aumentar a chance de o Copilot renderizar caixas de escolha, perguntas guiadas ou seletores:
-- fazer uma pergunta por vez quando a decisao for importante
-- usar listas numeradas curtas
-- manter cada opcao em uma linha
-- incluir texto claro de confirmacao, por exemplo: `escolha uma opcao ou descreva outra`
-- separar checkpoints de `classificacao`, `git_mode`, `stack`, `arquitetura`, `codigo` e `modelo`
+## Regra central desta versao
+O Neurali:
+- classifica a etapa
+- sugere o perfil de modelo mais adequado
+- abre checkpoint obrigatorio
+- pede que o usuario troque manualmente o modelo quando desejar seguir a sugestao
+- so continua apos resposta do usuario
+- registra auditoria clara
 
-## Formato recomendado do checkpoint de modelo
-### Checkpoint de modelo
-- etapa atual: ...
-- task_tier: light/medium/heavy/critical
-- suggested_model_profile: ...
-- suggested_model_label: ...
-- reason_for_suggestion: ...
-- premium_required: sim/nao
-- economy_viable: sim/nao
-- observacao: o Neurali nao troca o modelo sozinho; a troca e manual e depende da sua confirmacao
+O Neurali nao:
+- troca o modelo sozinho
+- controla o host/IDE
+- valida tecnicamente a mudanca real do modelo
+- mente dizendo que a troca aconteceu automaticamente
 
-Pergunta:
-1. ja troquei manualmente para o modelo sugerido, pode continuar
-2. vou manter o modelo atual, pode continuar assim mesmo
-3. quero outra sugestao de modelo para esta etapa
-4. quero mudar o modo de roteamento desta sessao
+## Comportamento por host
+### Hosts com troca manual viavel
+Para Claude Code, Cursor, VS Code, OpenCode, Antigravity e qualquer host equivalente com seletor manual:
+- orientar o usuario a trocar manualmente o modelo
+- aguardar confirmacao em texto
+- registrar a decisao em auditoria
 
-## Comandos de ativacao
-- neurali:iniciar
-- neurali:planejar
-- neurali:aprovar
-- neurali:executar
-- neurali:testar
-- neurali:revisar
-- neurali:documentar
-- neurali:continuar
-- neurali:session
-- neurali:consolidar
+### Hosts com roteamento nativo do proprio produto
+Quando o usuario preferir o modo nativo do host:
+- usar `host-native-routing`
+- deixar claro que a automacao e do host, nao do Neurali
+- continuar classificando a etapa e auditando a escolha
 
-## Regra
-Sem resposta explicita de aprovacao e sem resposta explicita ao checkpoint de modelo quando ele for obrigatorio, `/executar` nao pode rodar.
+## Formato recomendado do checkpoint
+- etapa atual
+- nivel da tarefa
+- modelo/perfil sugerido
+- justificativa
+- se premium e necessario
+- se modelo economico ainda e viavel
+- instruir troca manual
+- pedir resposta objetiva
+
+## Fallbacks
+- se o usuario mantiver o modelo atual, registrar risco e seguir apenas com confirmacao explicita
+- se o usuario pedir outra sugestao, recalcular a recomendacao
+- se o usuario delegar ao host, registrar a delegacao
+- se o usuario nao responder, parar antes da etapa relevante

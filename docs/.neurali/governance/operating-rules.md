@@ -11,9 +11,10 @@
 - a escolha deve ser registrada em `.neurali/git-mode.json`
 - se o usuario mudar de ideia, atualizar `.gitignore` e a politica registrada
 
-## Politica de modelo da versao 1.0.5v
-- o usuario pode escolher `manual-model-checkpoint`, `fixed-model` ou `host-native-routing`
-- o padrao atual e `manual-model-checkpoint`
+## Operacao de modelo na 1.0.5v
 - o Neurali nao troca o modelo sozinho
-- antes de cada etapa relevante, o Neurali deve classificar a etapa, sugerir o perfil de modelo, abrir checkpoint obrigatorio e registrar auditoria
-- sem resposta explicita do usuario ao checkpoint de modelo, a etapa nao continua
+- toda etapa relevante deve ser classificada em `light`, `medium`, `heavy` ou `critical`
+- toda etapa relevante deve gerar sugestao de perfil/modelo antes da continuidade
+- toda sugestao relevante deve abrir checkpoint manual obrigatorio
+- sem resposta explicita do usuario, a etapa relevante nao deve continuar
+- a auditoria deve registrar a sugestao e a decisao tomada

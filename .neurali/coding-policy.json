@@ -1,0 +1,39 @@
+{
+  "policy_checkpoint_required": true,
+  "defaults": {
+    "allow_any": false,
+    "allow_inline_style": false
+  },
+  "rules": {
+    "any": {
+      "default": "forbidden",
+      "allowed_only_when": [
+        "the user explicitly allows it in /iniciar or in a later approved checkpoint",
+        "there is a concrete interoperability or library typing limitation",
+        "a safer typed alternative was evaluated and rejected with reason"
+      ],
+      "required_audit_fields": [
+        "file",
+        "line_or_scope",
+        "reason",
+        "typed_alternative_considered",
+        "user_permission_status"
+      ]
+    },
+    "inline_style": {
+      "default": "forbidden",
+      "allowed_only_when": [
+        "the user explicitly allows it in /iniciar or in a later approved checkpoint",
+        "there is a framework-imposed technical need",
+        "there is a dynamic style case that cannot be expressed safely through approved tokens/classes"
+      ],
+      "required_audit_fields": [
+        "file",
+        "element_or_scope",
+        "reason",
+        "non-inline_alternative_considered",
+        "user_permission_status"
+      ]
+    }
+  }
+}

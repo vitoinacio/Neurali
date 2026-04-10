@@ -1,39 +1,44 @@
 # /planejar
 
-Planeje sem editar codigo.
+Planeje com escopo estrito e contrato auditavel antes de executar.
 
-## Objetivo
-Gerar um Execution Approval Contract claro, restrito e verificavel.
+## Regra central desta versao
+A cada input, antes de qualquer tarefa, o workflow deve:
+1. ler
+2. entender
+3. refinar
+4. quebrar em etapas
+5. quebrar em camadas quando a tarefa nao for trivial
+6. prever impacto
+7. abrir checkpoint obrigatorio
+8. so apos aprovacao seguir
 
-## Politica de modelo
-- respeitar a politica definida no `/iniciar`
-- classificar a etapa em `light`, `medium`, `heavy` ou `critical`
-- resolver o perfil de modelo sugerido para a etapa atual
-- abrir checkpoint manual de modelo antes de continuar quando exigido pela politica
-- registrar auditoria da sugestao e da decisao do usuario
-- se `fixed-model`, manter o modelo escolhido e apenas alertar quando ele ficar inadequado
-- se `host-native-routing`, explicar que qualquer roteamento automatico pertence ao host
-
-## Regras especiais para stacks e execucao pesada
-Se o plano incluir criacao de projeto, scaffold, instalacoes grandes, addons pesados, migrations, geradores ou setup complexo:
-- marcar explicitamente como `execucao pesada`
-- planejar em `auto-step`
-- dividir em camadas
-- prever ate 2 tentativas automaticas
-- prever fallback com resumo e proximo comando seguro
-
-## Politica oficial de tecnologia
-Antes de fechar stack, arquitetura dependente de framework, bibliotecas ou ferramentas:
-- consultar fontes oficiais atuais
-- em projeto novo, sugerir versoes estaveis/GA/LTS adequadas
-- em projeto existente, respeitar a versao real do projeto e praticas compativeis
-- upgrades so podem entrar como opcao separada
+## Politica de modelo por etapa
+Antes de planejar:
+- classificar a etapa atual em `light`, `medium`, `heavy` ou `critical`
+- resolver o perfil de modelo sugerido para a etapa
+- abrir checkpoint manual obrigatorio
+- pedir que o usuario troque manualmente o modelo se quiser seguir a sugestao
+- continuar apenas apos resposta explicita
+- registrar auditoria da sugestao e da resposta
 
 ## Entrega obrigatoria
+### O que e pra fazer
+- resumo objetivo
+
+### Por que fazer
+- justificativa objetiva
+
 ### Pedido entendido
 - o que sera feito
 - o que nao sera feito
 - ambiguidades ou limites
+
+### Etapas propostas
+- lista ordenada
+
+### Camadas propostas
+- separacao por camadas quando necessario
 
 ### Contexto aplicado
 - arquitetura relevante
@@ -50,6 +55,8 @@ Antes de fechar stack, arquitetura dependente de framework, bibliotecas ou ferra
 
 ### Regras que nao podem ser quebradas
 - lista explicita de proibicoes aplicadas ao caso
+- respeitar politica de `any`
+- respeitar politica de `style` inline
 
 ### Contrato proposto
 - abordagem pretendida
@@ -59,10 +66,11 @@ Antes de fechar stack, arquitetura dependente de framework, bibliotecas ou ferra
 - bootstrap_mode: auto-step/manual
 - retries previstos: 2
 - task_tier: light/medium/heavy/critical
+- suggested_model_profile:
+- suggested_model_label:
 - model_policy: manual-model-checkpoint/fixed-model/host-native-routing
-- suggested_model_profile: economy-fast/balanced-general/premium-reasoning/premium-maximum-governance
 - approval_first_mode: strict
 
 ### Checkpoint
 Pergunte explicitamente:
-"Posso seguir exatamente com este escopo, estes arquivos, estas regras e esta politica de modelo para a etapa atual?"
+"Posso seguir exatamente com este escopo, estas etapas, estas camadas, estes arquivos, estas regras e esta decisao de modelo registrada?"

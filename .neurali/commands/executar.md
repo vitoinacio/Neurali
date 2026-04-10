@@ -7,14 +7,18 @@ Execute somente com contrato aprovado.
 - state.json task_status = approved_for_execution
 - state.json approval_received = true
 - state.json reapproval_required = false
-- state.json model_checkpoint_status = cleared
+- checkpoint de modelo respondido para a etapa atual
 
 ## Pre-resumo obrigatorio antes de escrever
 Antes de qualquer alteracao, o agente deve mostrar novamente:
-- o que vai fazer
+- o que e pra fazer
+- por que fazer
 - o que nao vai fazer
+- etapas que serao executadas agora
+- camadas que serao tocadas agora
 - arquivos que vao ser afetados
 - por que cada arquivo sera afetado
+- riscos
 - regras que nao podem ser quebradas
 - validacao esperada
 - que qualquer desvio exige nova aprovacao
@@ -23,58 +27,15 @@ Antes de qualquer alteracao, o agente deve mostrar novamente:
 - tocar apenas arquivos aprovados
 - respeitar operacoes aprovadas por arquivo
 - respeitar acoes proibidas
+- respeitar a politica de `any`
+- respeitar a politica de `style` inline
 - nao expandir escopo
 - se surgir nova necessidade, parar e pedir novo checkpoint
 
-## Politica de modelo
-- respeitar a politica definida no `/iniciar`
-- classificar a tarefa antes de executar
-- resolver o perfil de modelo sugerido para a etapa atual
-- abrir checkpoint manual de modelo antes de continuar quando exigido pela politica
-- registrar auditoria da sugestao e da decisao do usuario
-- se o usuario mantiver o modelo atual, seguir apenas com o risco registrado
-- o Neurali nao troca o modelo sozinho e nao pode afirmar que houve troca automatica
-
-## Regra especial para execucao pesada
-Quando a tarefa envolver bootstrap pesado, scaffold grande, instalacao extensa, geradores, migracoes ou configuracoes de alto risco:
-- classificar explicitamente como `execucao pesada`
-- usar `auto-step` como modo padrao
-- separar a execucao em camadas pequenas e verificaveis
-- validar artefatos reais apos cada etapa
-- nao encadear tudo em uma unica sequencia longa quando isso aumentar o risco
-
-### Modo padrao desta versao
-- `auto-step`
-
-### Como o `auto-step` deve funcionar
-1. mostrar o plano em etapas
-2. executar apenas a proxima etapa
-3. validar a etapa concluida
-4. seguir para a proxima etapa
-5. se falhar, tentar novamente de forma mais controlada
-
-### Politica de retry
-- ate 2 tentativas automaticas quando a falha parecer transitoria
-- se a segunda tentativa falhar, parar
-- resumir o que foi concluido
-- apontar o que falhou
-- sugerir o proximo comando seguro
-- sugerir alternativa melhor estruturada
-- pedir checkpoint antes de insistir em novas tentativas amplas
-
-## Politica oficial de tecnologia durante execucao
-Antes de instalar, gerar, configurar ou codar com uma tecnologia:
-- consultar fontes oficiais atuais
-- em projeto novo, usar versao estavel/GA/LTS adequada e melhores praticas oficiais atuais
-- em projeto existente, respeitar a versao real do projeto e aplicar as melhores praticas compativeis com essa versao
-- upgrades so podem ocorrer quando pedidos ou aprovados explicitamente
-
-## Regra critica de governanca
-Se aparecer arquivo novo, operacao nova, config nova, dependencia nova ou impacto maior que o aprovado:
-- parar imediatamente
-- nao escrever fora do contrato
-- marcar `reapproval_required`
-- solicitar nova aprovacao
+## Regra especial para execucao em workflow de agentes
+- executar em camadas quando a tarefa nao for trivial
+- concluir uma camada e validar antes de seguir para a proxima
+- nao colapsar tudo em uma unica acao longa quando isso reduzir governanca
 
 ## Entrega obrigatoria
 ### O que foi alterado
@@ -96,11 +57,11 @@ Se aparecer arquivo novo, operacao nova, config nova, dependencia nova ou impact
 - houve reapproval_required?
 
 ### Validacao de execucao
-- houve execucao pesada?
 - quais etapas foram concluidas?
+- quais camadas foram concluidas?
+- houve execucao pesada?
 - houve retry?
 - houve fallback?
-- houve manutencao do modelo atual apesar de sugestao diferente?
 
 ### Auto-revisao
 - atende ao input?

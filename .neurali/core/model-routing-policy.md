@@ -1,100 +1,99 @@
 # Model Routing Policy
 
-## Principio central da versao 1.0.5v
+## Objetivo
+Definir uma politica simples, honesta e auditavel para recomendacao de modelo no Neurali 1.0.5v.
+
+## Principio central desta versao
 O Neurali nao troca o modelo sozinho.
 
-O Neurali:
-- classifica a etapa
-- sugere o perfil de modelo mais eficaz e mais economico para aquela etapa
-- abre checkpoint obrigatorio
-- pede ao usuario para trocar manualmente o modelo quando necessario
-- so continua apos a resposta do usuario
-- registra auditoria clara da sugestao e da decisao tomada
-
-O Neurali nao:
-- executa troca programatica real por host
-- valida tecnicamente que o host aplicou a troca
-- promete economia real sem evidencia externa
-- confunde sugestao com automacao
-
-## Modos oficiais
-### manual-model-checkpoint
-- modo padrao da versao 1.0.5v
-- classificar cada etapa em `light`, `medium`, `heavy` ou `critical`
-- resolver o perfil sugerido com base na natureza da etapa
-- abrir checkpoint obrigatorio antes de seguir
-- pedir ao usuario para trocar manualmente o modelo no host/IDE quando apropriado
+Ele deve:
+- classificar a etapa em `light`, `medium`, `heavy` ou `critical`
+- sugerir o perfil de modelo mais eficaz e mais economico para a etapa atual
+- abrir checkpoint obrigatorio antes de continuar
+- pedir ao usuario para trocar manualmente o modelo quando desejar seguir a sugestao
 - aguardar resposta explicita do usuario
-- registrar auditoria antes da continuidade
+- registrar auditoria clara da sugestao e da decisao tomada
+
+## Modos suportados
+### manual-model-checkpoint
+- modo padrao desta versao
+- classificar toda etapa relevante antes de planejar, executar, revisar ou consolidar
+- resolver um perfil sugerido de modelo
+- explicar por que aquela etapa pode usar modelo economico ou por que exige premium
+- pausar obrigatoriamente e pedir ajuste manual do modelo ao usuario
+- so continuar apos resposta explicita
+- registrar auditoria por etapa
 
 ### fixed-model
-- manter o modelo escolhido pelo usuario
-- continuar classificando a etapa normalmente
-- alertar quando a etapa exceder a capacidade esperada do modelo fixo
-- abrir checkpoint obrigatorio para sugerir troca manual ou confirmacao de manutencao do modelo atual
-- registrar a decisao do usuario e seguir sem fingir que houve otimizacao automatica
+- manter o modelo fixo escolhido pelo usuario
+- continuar classificando a etapa e verificando adequacao
+- quando a etapa parecer inadequada para o modelo atual, abrir checkpoint e perguntar se o usuario quer manter ou trocar manualmente
+- se o usuario insistir em manter, registrar risco, limitacao ou perda esperada e seguir apenas com confirmacao explicita
 
 ### host-native-routing
-- o host pode oferecer seletor nativo ou roteamento automatico proprio
-- o Neurali nao controla esse roteamento nativo
-- o Neurali apenas classifica a etapa, sugere um perfil/modelo e pergunta se o usuario quer manter o comportamento nativo ou trocar manualmente
-- a auditoria deve deixar claro que qualquer auto-routing pertence ao host, nao ao Neurali
+- usado quando o usuario prefere o roteamento nativo do host/IDE
+- o Neurali nao afirma controle sobre o host
+- o Neurali continua classificando, sugerindo e auditando
+- quando houver risco, custo premium potencial ou etapa sensivel, abrir checkpoint explicito
+- registrar que a decisao operacional ficou sob responsabilidade do usuario e do host
 
-## Classificacao de tarefa por etapa
+## Classificacao obrigatoria por etapa
 ### light
-- inventario
-- classificacao
-- varredura factual
-- checklist
-- leitura de configuracoes
-- docs simples
+Usar quando a etapa for principalmente factual, de leitura, inventario, checklist, extracao ou classificacao simples.
+
+Perfil sugerido padrao:
+- `economy-fast`
 
 ### medium
-- planejamento
-- sintese operacional
-- revisao moderada multi-arquivo
-- refactor moderado
+Usar quando a etapa exigir planejamento, consolidacao, revisao multi-arquivo moderada ou sintese intermediaria.
+
+Perfil sugerido padrao:
+- `balanced-general`
 
 ### heavy
-- arquitetura
-- migracao
-- debug complexo
-- scaffold significativo
-- execucao pesada
+Usar quando a etapa envolver arquitetura, debug complexo, migracao, multi-file grande ou trade-off tecnico real.
+
+Perfil sugerido padrao:
+- `premium-reasoning`
 
 ### critical
-- auth
-- seguranca
-- pagamentos
-- multi-tenant
-- compliance
-- upgrades sensiveis
+Usar quando a etapa tocar autenticacao, seguranca, pagamentos, multi-tenant, upgrade sensivel ou mudanca arquitetural sensivel.
 
-## Perfis sugeridos
-### economy-fast
-Usar para etapas factuais, discovery, inventario e classificacao.
+Perfil sugerido padrao:
+- `premium-maximum-governance`
 
-### balanced-general
-Usar para planejamento, sintese moderada e revisao operacional sem exigir premium real.
+## Regra especial de descoberta inicial em existing-project
+Na primeira interacao de `/iniciar` em `existing-project`:
+- usar `cost-optimized-existing-project-scan` como perfil preferencial
+- priorizar um modelo pequeno/mini ou equivalente de baixo custo para leitura e consolidacao factual
+- usar lotes pequenos de arquivos para reduzir janela de contexto
+- extrair fatos antes de sintetizar opinioes
+- evitar premium quando a tarefa ainda for so verificacao de estrutura, estilos, tokens e configs
 
-### premium-reasoning
-Usar para arquitetura, debug estrutural, migracao e decisoes com trade-off tecnico complexo.
+## Estrutura minima do checkpoint manual
+Antes de continuar, o agente deve informar explicitamente:
+- etapa atual
+- `task_tier`
+- `suggested_model_profile`
+- `suggested_model_label`
+- `reason_for_suggestion`
+- se premium e realmente necessario
+- se a etapa pode ser feita com modelo economico
+- que o Neurali nao faz a troca sozinho
+- que o usuario deve trocar manualmente se quiser seguir a sugestao
 
-### premium-maximum-governance
-Usar para etapas criticas, com risco tecnico, financeiro ou regulatorio elevado.
-
-## Regra obrigatoria de checkpoint
-Antes de continuar qualquer etapa, o agente deve declarar:
-- nivel da tarefa atual
-- perfil de modelo sugerido
-- rotulo do modelo sugerido
-- motivo da sugestao
-- se premium realmente e necessario
-- se existe alternativa economica viavel
-- que o Neurali nao trocara o modelo sozinho
-- que a troca e manual e depende do usuario
+## Respostas aceitas no checkpoint
+O usuario pode responder, por exemplo:
+- que trocou manualmente para o modelo sugerido
+- que quer manter o modelo atual
+- que quer outra sugestao
+- que quer delegar ao roteamento nativo do host
 
 ## Regra de honestidade
-A politica de modelo nunca substitui a politica de aprovacao.
+- nunca dizer que houve troca automatica se o usuario nao confirmou
+- nunca chamar sugestao de economia de economia real comprovada
+- nunca dizer que o Neurali controlou o host
+- nunca escalar modelo silenciosamente
 
-A sugestao de modelo nunca pode ser descrita como troca real, economia real garantida ou roteamento automatico do Neurali.
+## Regra
+A politica de modelo nunca substitui a politica de aprovacao.

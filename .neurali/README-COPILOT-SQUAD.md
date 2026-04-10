@@ -59,20 +59,19 @@ Projetos novos tambem devem nascer limpos. O bootstrap nao pode manter arquivos 
 3. Abra o chat do agente.
 4. Execute `/iniciar`.
 5. Corrija ou aprove a descoberta/fundacao.
-6. Responda ao checkpoint de modelo quando ele aparecer.
-7. Execute `/planejar`.
-8. Aprove ou rejeite o contrato.
-9. So depois siga para `/executar`.
+6. Execute `/planejar`.
+7. Aprove ou rejeite o contrato.
+8. So depois siga para `/executar`.
 
 ## Observacao
-O comando `/iniciar` nao deve implementar nada. Ele existe para entender ou fundar o projeto, registrar contexto, alinhar README, baseline tecnica e baseline visual, e gerar um checkpoint final com tudo que foi encontrado e acordado.
+O comando `/iniciar` nao deve implementar nada. Ele existe para entender ou fundar o projeto, registrar contexto, alinhar README, baseline tecnica e baseline visual, gerar um checkpoint final com tudo que foi encontrado e acordado e abrir um checkpoint manual de modelo antes das etapas relevantes.
 
 ## Politica de modelo
 - Confirmar no `/iniciar` se a sessao usa `manual-model-checkpoint`, `fixed-model` ou `host-native-routing`.
-- Em `manual-model-checkpoint`, a primeira descoberta de `existing-project` deve sugerir preferencialmente o perfil `economy-fast`.
-- Esse perfil prioriza um modelo pequeno/mini, rapido e confiavel para leitura de arquivos, checklist factual e extracao de tokens, poupando custo e contexto.
-- Tarefas `heavy` e `critical` podem sugerir perfis premium, mas o Neurali nao troca o modelo sozinho.
-- Sempre deve haver checkpoint obrigatorio e auditoria clara da decisao do usuario.
+- Em `manual-model-checkpoint`, o Neurali classifica a etapa, sugere o perfil/modelo adequado, para obrigatoriamente, pede troca manual quando necessario e so continua apos resposta do usuario.
+- Em `existing-project`, a primeira descoberta factual continua preferindo o perfil economico `cost-optimized-existing-project-scan`.
+- `heavy` e `critical` podem justificar premium, mas a troca continua manual e depende de confirmacao humana.
+- O Neurali nunca deve afirmar que trocou automaticamente o modelo ou que controlou o host.
 
 ## Modo padrao desta versao
 - `approval_first_mode = strict`
@@ -86,4 +85,5 @@ O comando `/iniciar` nao deve implementar nada. Ele existe para entender ou fund
 - `existing_visual_identity_priority = true`
 - `visual_token_extraction_mode = mandatory_when_ui_exists`
 - `brand_safe_redesign_mode = available_with_checkpoint`
-- `model_policy_default = manual-model-checkpoint`
+- `model_routing_mode = manual-model-checkpoint`
+- `model_audit_mode = mandatory_per_stage`

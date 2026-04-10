@@ -1,0 +1,11 @@
+{
+  "name": "frontend",
+  "description": "Frontend-specific UI and styling governance.",
+  "rules": [
+    "extract-design-context-first",
+    "no-inline-style-by-default",
+    "prefer-tokens-and-classes",
+    "preserve-brand-unless-approved",
+    "classify-surface-before-redesign"
+  ]
+}

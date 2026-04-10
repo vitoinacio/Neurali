@@ -5,26 +5,26 @@ Planeje sem editar codigo.
 ## Objetivo
 Gerar um Execution Approval Contract claro, restrito e verificavel.
 
-## Regras especiais para stacks e execucao pesada
-Se o plano incluir criacao de projeto, scaffold, instalacoes grandes, addons pesados, migrations, geradores ou setup complexo:
-- marcar explicitamente como `execucao pesada`
-- planejar em `auto-step`
-- dividir em camadas
-- prever ate 2 tentativas automaticas
-- prever fallback com resumo e proximo comando seguro
-
-## Politica oficial de tecnologia
-Antes de fechar stack, arquitetura dependente de framework, bibliotecas ou ferramentas:
-- consultar fontes oficiais atuais
-- em projeto novo, sugerir versoes estaveis/GA/LTS adequadas
-- em projeto existente, respeitar a versao real do projeto e praticas compativeis
-- upgrades so podem entrar como opcao separada
+## Regra de workflow desta versao
+Para cada input: ler, entender, refinar, quebrar em etapas, quebrar em camadas quando necessario, prever impacto, abrir checkpoint e so depois executar.
 
 ## Entrega obrigatoria
+### O que e pra fazer
+- resumo objetivo
+
+### Por que fazer
+- justificativa objetiva
+
 ### Pedido entendido
 - o que sera feito
 - o que nao sera feito
 - ambiguidades ou limites
+
+### Etapas propostas
+- lista ordenada
+
+### Camadas propostas
+- separacao por camadas quando necessario
 
 ### Contexto aplicado
 - arquitetura relevante
@@ -41,6 +41,8 @@ Antes de fechar stack, arquitetura dependente de framework, bibliotecas ou ferra
 
 ### Regras que nao podem ser quebradas
 - lista explicita de proibicoes aplicadas ao caso
+- respeitar politica de `any`
+- respeitar politica de `style` inline
 
 ### Contrato proposto
 - abordagem pretendida
@@ -53,4 +55,4 @@ Antes de fechar stack, arquitetura dependente de framework, bibliotecas ou ferra
 
 ### Checkpoint
 Pergunte explicitamente:
-"Posso seguir exatamente com este escopo, estes arquivos e estas regras?"
+"Posso seguir exatamente com este escopo, estas etapas, estas camadas, estes arquivos e estas regras?"

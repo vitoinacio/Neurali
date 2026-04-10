@@ -10,9 +10,9 @@ Enquanto este arquivo estiver como placeholder, ele nao define um projeto real; 
 - arquitetura deve ser confirmada em checkpoint proprio
 - padrao de codigo deve ser confirmado em checkpoint proprio
 - recomendacoes tecnologicas devem usar fontes oficiais atuais e versoes estaveis adequadas
-- antes de etapas relevantes de fundacao, o Neurali deve classificar a tarefa, sugerir o perfil de modelo e abrir checkpoint manual
+- a politica de modelo deve ser confirmada no `/iniciar`
+- antes de cada etapa relevante, o Neurali deve classificar a tarefa, sugerir o perfil/modelo e abrir checkpoint manual obrigatorio
 
 ## Politica de modelo
 - `manual-model-checkpoint`, `fixed-model` ou `host-native-routing` deve ser confirmado no `/iniciar`.
-- Em `manual-model-checkpoint`, tarefas de sintese guiada podem usar `balanced-general` e tarefas de trade-off tecnico pesado podem sugerir `premium-reasoning`.
-- Em etapas `critical`, o perfil sugerido deve ser `premium-maximum-governance`, sempre com justificativa e checkpoint obrigatorio.
+- Em `manual-model-checkpoint`, tarefas `heavy` e `critical` podem justificar premium, mas a troca continua manual e depende de resposta explicita do usuario.

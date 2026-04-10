@@ -1,30 +1,33 @@
 # Model Audit Protocol
 
 ## Objetivo
-Registrar, por etapa, a sugestao de modelo apresentada pelo Neurali e a decisao tomada pelo usuario.
+Garantir trilha clara, auditavel e honesta da recomendacao de modelo por etapa e da decisao tomada pelo usuario.
 
-## Campos minimos por entrada
-- stage_name
-- task_tier
-- suggested_model_profile
-- suggested_model_label
-- reason_for_suggestion
-- premium_required
-- economy_viable
-- checkpoint_presented
-- user_response
-- user_confirmed_model_change
-- user_kept_current_model
-- operator_action_required
-- notes
-- recorded_at
+## Evento minimo por etapa
+Cada etapa relevante deve gerar um registro com:
+- `stage_name`
+- `task_tier`
+- `suggested_model_profile`
+- `suggested_model_label`
+- `reason_for_suggestion`
+- `premium_required`
+- `economy_viable`
+- `checkpoint_presented`
+- `user_response`
+- `user_confirmed_model_change`
+- `user_kept_current_model`
+- `operator_action_required`
+- `notes`
+- `timestamp`
 
 ## Regras
-- toda etapa classificada deve gerar auditoria quando houver checkpoint de modelo
-- a auditoria deve separar claramente `sugestao do Neurali` de `decisao do usuario`
-- a auditoria nunca pode afirmar que houve troca real automatica
-- em `host-native-routing`, registrar explicitamente quando a decisao foi manter o roteamento nativo do host
-- em `fixed-model`, registrar explicitamente quando o usuario escolheu manter o modelo apesar da advertencia
+- toda sugestao relevante de modelo deve ser auditada
+- toda continuidade apos checkpoint deve ter resposta humana registrada
+- se o usuario mantiver um modelo abaixo do sugerido, registrar limitacao e risco
+- se o usuario delegar ao host, registrar que a decisao operacional ficou no host e no operador
+- se a etapa for `critical`, registrar justificativa reforcada
 
-## Regra critica
-Sem checkpoint apresentado e sem resposta do usuario, nao registrar a etapa como liberada para continuidade.
+## Regra de honestidade
+- auditoria nao pode inventar confirmacao inexistente
+- auditoria nao pode tratar sugestao como troca real
+- auditoria nao pode tratar escolha manual do usuario como automacao do Neurali

@@ -4,7 +4,15 @@
 [objetivo]
 
 ## Etapas
-1. analisar
-2. aprovar
-3. executar
-4. revisar
+1. entender
+2. refinar
+3. aprovar
+4. executar
+5. revisar
+
+## Camadas
+- descoberta
+- preparacao
+- implementacao
+- validacao
+- documentacao

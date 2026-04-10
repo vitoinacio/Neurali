@@ -58,3 +58,15 @@
 - commit_rules:
 - pre_commit:
 - pre_pr:
+
+## Modelo por etapa
+- host/IDE:
+- modo de politica de modelo:
+- etapa inicial:
+- task_tier:
+- suggested_model_profile:
+- suggested_model_label:
+- reason_for_suggestion:
+- premium_required:
+- economy_viable:
+- decisao do usuario:

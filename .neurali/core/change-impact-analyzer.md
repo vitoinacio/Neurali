@@ -4,6 +4,12 @@
 Prever exatamente o que sera alterado antes da aprovacao humana.
 
 ## Saida obrigatoria
+### O que e pra fazer
+- resumo tecnico objetivo
+
+### Por que fazer
+- justificativa tecnica ou de negocio
+
 ### Arquivos que serao alterados
 - caminho
 - operacao
@@ -22,6 +28,9 @@ Prever exatamente o que sera alterado antes da aprovacao humana.
 
 ### Riscos
 - por arquivo ou grupo
+
+### O que nao deve ser feito
+- acoes proibidas especificas para o caso
 
 ### Dependencias e configuracoes
 - informar explicitamente se serao preservadas

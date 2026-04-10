@@ -1,44 +1,54 @@
 # Model Checkpoint Protocol
 
 ## Objetivo
-Padronizar o checkpoint manual de modelo por etapa na versao 1.0.5v.
+Padronizar o checkpoint manual de modelo por etapa no Neurali 1.0.5v.
+
+## Quando o checkpoint e obrigatorio
+- no `/iniciar`, antes de discovery ou foundation relevante
+- antes de `/planejar`
+- antes de `/executar`
+- antes de `/revisar`, `/testar` ou `/consolidar` quando a etapa mudar de tier, risco ou profundidade
+- sempre que a classificacao da etapa mudar de `light` para `medium`, `heavy` ou `critical`
+- sempre que a etapa deixar de ser economica e passar a justificar premium
 
 ## Sequencia obrigatoria
 1. identificar a etapa atual
 2. classificar a etapa em `light`, `medium`, `heavy` ou `critical`
-3. resolver o perfil de modelo sugerido
-4. justificar a sugestao com base em risco, volume e tipo de trabalho
-5. declarar se premium e realmente necessario
-6. declarar se existe alternativa economica viavel
-7. pedir ao usuario para trocar manualmente o modelo ou confirmar a manutencao do atual
+3. resolver o perfil sugerido de modelo
+4. justificar a sugestao de forma objetiva
+5. informar se premium e realmente necessario ou se modelo economico ainda e viavel
+6. declarar explicitamente que o Neurali nao troca o modelo sozinho
+7. pedir que o usuario altere manualmente o modelo, se quiser seguir a sugestao
 8. aguardar resposta explicita
 9. registrar auditoria
 10. so entao continuar
 
-## Estrutura obrigatoria do checkpoint
-### Checkpoint de modelo
-- etapa atual
-- task_tier
-- suggested_model_profile
-- suggested_model_label
-- reason_for_suggestion
-- premium_required
-- economy_viable
-- observacao de honestidade: `o Neurali nao troca o modelo sozinho; a troca e manual e depende do usuario`
+## Texto base do checkpoint
+O agente deve comunicar algo equivalente a:
 
-### Pergunta obrigatoria
-Usar pergunta fechada e objetiva, por exemplo:
-1. ja troquei manualmente para o modelo sugerido, pode continuar
-2. vou manter o modelo atual, pode continuar assim mesmo
-3. quero outra sugestao de modelo para esta etapa
-4. quero mudar o modo de roteamento desta sessao
+- etapa atual: <nome da etapa>
+- task_tier: <light|medium|heavy|critical>
+- suggested_model_profile: <perfil>
+- suggested_model_label: <rotulo sugerido>
+- reason_for_suggestion: <motivo>
+- premium_required: <sim|nao>
+- economy_viable: <sim|nao>
+- observacao: o Neurali nao troca o modelo sozinho; se voce quiser seguir esta sugestao, faca a troca manualmente no host/IDE e me confirme.
 
-## Regra de bloqueio
-Sem resposta explicita do usuario, a etapa nao continua.
+## Pergunta obrigatoria
+O checkpoint deve terminar com uma pergunta fechada e objetiva, por exemplo:
+1. troquei manualmente para o sugerido e pode continuar
+2. vou manter o modelo atual e pode continuar
+3. quero outra sugestao de modelo
+4. vou deixar o host decidir e pode continuar
+5. parar aqui
 
-## Regra de fallback
-Se o usuario mantiver o modelo atual:
-- registrar `user_kept_current_model = true`
-- reduzir lote/escopo operacional quando possivel
-- explicitar limitacao e risco
-- nao alegar economia ou adequacao que nao estejam comprovadas
+## Regra de continuidade
+- sem resposta explicita, nao continuar a etapa relevante
+- resposta ambigua nao conta como confirmacao valida
+- se o usuario quiser outra sugestao, recalcular e reabrir checkpoint
+
+## Regra de honestidade
+- nao declarar mudanca real sem confirmacao do usuario
+- nao declarar economia real sem medicao externa ou evidencia do host
+- nao declarar que o host aplicou exatamente o modelo sugerido quando isso nao puder ser confirmado

@@ -1,9 +1,15 @@
 {
   "name": "neurali",
-  "version": "1.0.5v",
+  "version": "1.0.6v",
   "release_channel": "alpha",
   "runtime": "copilot-first",
-  "protocol": "approval-first-governed-orchestration",
+  "protocol": "approval-first-governed-agent-workflow",
+  "positioning": "workflow-de-agentes",
   "model_policy_default": "manual-model-checkpoint",
-  "discovery_profile_default": "economy-fast"
+  "discovery_profile_default": "cost-optimized-existing-project-scan",
+  "coding_policy_default": {
+    "allow_any": false,
+    "allow_inline_style": false,
+    "allow_css_inline_exception_only_with_approval": true
+  }
 }

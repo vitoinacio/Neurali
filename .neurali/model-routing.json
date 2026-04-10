@@ -1,37 +1,40 @@
 {
   "policy_checkpoint_required": true,
   "default_mode": "manual-model-checkpoint",
-  "default_existing_project_discovery_profile": "economy-fast",
+  "default_existing_project_discovery_profile": "cost-optimized-existing-project-scan",
+  "classification_required_per_stage": true,
+  "audit_required_per_stage": true,
   "modes": {
     "manual-model-checkpoint": {
-      "description": "O Neurali classifica a etapa, sugere o perfil de modelo mais eficaz e economico, abre checkpoint obrigatorio e so continua apos confirmacao explicita do usuario.",
+      "description": "O Neurali classifica a etapa, sugere o perfil/modelo mais adequado, abre checkpoint obrigatorio e so continua apos confirmacao explicita do usuario.",
       "rules": [
-        "Classificar cada etapa em light, medium, heavy ou critical antes de planejar ou executar.",
-        "Resolver o perfil de modelo sugerido com base na natureza da etapa, risco, volume de contexto e necessidade real de raciocinio premium.",
+        "Classificar cada etapa em light, medium, heavy ou critical antes de planejar, executar, revisar ou consolidar.",
+        "Resolver um perfil sugerido de modelo antes da etapa com base em custo, risco e profundidade necessaria.",
+        "Apresentar a sugestao como orientacao manual e nunca como troca automatica ja realizada.",
         "Parar obrigatoriamente em checkpoint antes de continuar.",
-        "Pedir ao usuario para trocar manualmente o modelo no host/IDE quando a sugestao diferir do modelo atual ou quando a etapa exigir atencao especial.",
-        "Nunca afirmar que houve troca real automatica por parte do Neurali.",
-        "Registrar auditoria clara da sugestao e da decisao tomada pelo usuario.",
-        "Se o usuario mantiver o modelo atual, seguir apenas com esse risco registrado e sem mentir sobre economia real."
+        "Pedir que o usuario altere manualmente o modelo no host/IDE quando desejar seguir a sugestao.",
+        "So continuar apos uma resposta explicita do usuario.",
+        "Registrar auditoria clara da sugestao, da resposta do usuario e da decisao tomada."
       ]
     },
     "fixed-model": {
-      "description": "O usuario escolhe um modelo fixo e o Neurali nao troca automaticamente. O Neurali continua classificando a etapa, alerta inadequacao e abre checkpoint quando necessario.",
+      "description": "O usuario escolhe um modelo fixo e o Neurali nao troca automaticamente. O Neurali continua classificando a etapa, alerta inadequacao e pede confirmacao antes de seguir.",
       "rules": [
-        "Perguntar qual modelo fixo sera usado quando ainda nao estiver registrado.",
-        "Nao trocar automaticamente.",
-        "Classificar cada etapa em light, medium, heavy ou critical.",
-        "Quando a etapa parecer inadequada para o modelo atual, abrir checkpoint obrigatorio e sugerir troca manual.",
-        "Se o usuario optar por manter o modelo atual, registrar a decisao e continuar sem fingir que houve otimizacao."
+        "Confirmar qual modelo fixo sera usado na sessao.",
+        "Nao trocar automaticamente em nenhuma etapa.",
+        "Classificar a etapa e registrar quando o modelo fixo parecer inadequado.",
+        "Perguntar se o usuario quer manter o modelo atual ou trocar manualmente.",
+        "Se o usuario mantiver o modelo, registrar risco ou limitacao e continuar apenas com confirmacao explicita."
       ]
     },
     "host-native-routing": {
-      "description": "O host pode usar selecao nativa ou roteamento automatico proprio. O Neurali nao controla isso; apenas classifica, sugere e registra a decisao humana de manter o comportamento nativo ou trocar manualmente.",
+      "description": "O usuario delega ao host/IDE qualquer roteamento nativo disponivel, mas o Neurali continua classificando, sugerindo e auditando sem afirmar controle sobre a troca real.",
       "rules": [
-        "Explicar que qualquer roteamento automatico pertence ao host, nao ao Neurali.",
-        "Classificar a etapa e apresentar uma sugestao de perfil/modelo antes de continuar.",
-        "Abrir checkpoint obrigatorio para que o usuario decida entre manter o host em modo nativo ou trocar manualmente o modelo.",
-        "Registrar auditoria clara de que a decisao foi humana e de que o Neurali nao executou troca real."
+        "Declarar explicitamente que o roteamento automatico e do host, nao do Neurali.",
+        "Continuar classificando a etapa em light, medium, heavy ou critical.",
+        "Apresentar um perfil sugerido para orientar o usuario ou validar a escolha nativa do host.",
+        "Abrir checkpoint quando houver risco, custo premium potencial ou etapa sensivel.",
+        "Registrar que a decisao operacional ficou sob responsabilidade do usuario e do host."
       ]
     }
   },
@@ -44,25 +47,20 @@
       "checklist",
       "docs-simples",
       "readme-simples",
-      "organizacao leve",
-      "descoberta factual"
+      "organizacao leve"
     ],
     "medium": [
       "planejamento",
       "descoberta consolidada",
       "revisao multi-arquivo moderada",
-      "refactor moderado",
-      "sintese operacional",
-      "ajuste de fundacao"
+      "refactor moderado"
     ],
     "heavy": [
       "arquitetura",
       "bootstrap pesado",
       "migracao",
       "multi-file grande",
-      "debug complexo",
-      "refactor estrutural",
-      "scaffold significativo"
+      "debug complexo"
     ],
     "critical": [
       "auth",
@@ -70,20 +68,18 @@
       "pagamentos",
       "multi-tenant",
       "upgrade sensivel",
-      "mudanca arquitetural sensivel",
-      "compliance",
-      "dados sensiveis"
+      "mudanca arquitetural sensivel"
     ]
   },
   "profiles": {
     "economy-fast": {
       "applies_to": [
-        "existing-project",
+        "classificacao",
+        "inventario",
         "project-discovery",
         "design-discovery",
         "token-extraction",
         "visual-audit",
-        "inventory",
         "checklist"
       ],
       "preferred_model_order": [
@@ -92,87 +88,103 @@
       ],
       "reasoning_effort": "none-to-low",
       "verbosity": "low",
-      "premium_required": false,
-      "economy_viable": true,
       "rules": [
         "Priorizar leitura objetiva de arquivos e configuracoes com janelas menores por lote.",
-        "Nao usar modelo premium/frontier nesta etapa se a tarefa for apenas inventario, extracao ou classificacao.",
-        "Subir para balanced-general apenas se houver conflito, ambiguidade estrutural, risco tecnico ou sintese multi-modulo relevante.",
+        "Nao sugerir premium/frontier se a etapa ainda for apenas inventario, extracao, classificacao ou verificacao factual.",
+        "Subir para tier medium apenas se houver conflito, ambiguidade estrutural, risco tecnico ou sintese multi-modulo relevante.",
         "Manter a mesma governanca, os mesmos checkpoints e a mesma precisao factual."
       ]
     },
     "balanced-general": {
       "applies_to": [
-        "planning",
-        "moderate-review",
-        "foundation-adjustment",
-        "synthesis"
+        "planejamento",
+        "sintese moderada",
+        "revisao multi-arquivo moderada",
+        "refactor moderado",
+        "documentacao estruturada"
       ],
       "preferred_model_order": [
         "balanced-general-model-or-equivalent",
-        "strong-general-model-or-equivalent"
+        "small-high-context-model-if-balanced-unavailable"
       ],
       "reasoning_effort": "medium",
       "verbosity": "medium",
-      "premium_required": false,
-      "economy_viable": true,
       "rules": [
-        "Usar quando a etapa exigir sintese confiavel, mas nao justificar o maior custo premium.",
-        "Escalar para premium-reasoning apenas quando a complexidade, risco ou volume de trade-offs justificar.",
-        "Se o usuario mantiver modelo inferior, registrar a decisao e reduzir o lote da tarefa quando necessario."
+        "Usar para tarefas que combinam leitura factual com alguma sintese e trade-off moderado.",
+        "Evitar premium quando a tarefa puder ser resolvida com custo menor e sem perda material de qualidade.",
+        "Escalar para premium apenas quando a etapa ficar pesada ou sensivel."
       ]
     },
     "premium-reasoning": {
       "applies_to": [
-        "architecture",
-        "migration",
-        "complex-debug",
-        "high-risk-review",
-        "heavy-execution"
+        "arquitetura",
+        "debug complexo",
+        "migracao",
+        "multi-file grande",
+        "trade-off tecnico relevante"
       ],
       "preferred_model_order": [
         "premium-reasoning-model-or-equivalent",
-        "best-available-reasoning-model"
+        "best-available-non-premium-high-reasoning-model"
       ],
       "reasoning_effort": "high",
       "verbosity": "medium-to-high",
-      "premium_required": true,
-      "economy_viable": false,
       "rules": [
-        "Usar quando a etapa exigir trade-offs profundos, raciocinio complexo, arquitetura ou debug estrutural.",
-        "Nao afirmar que a etapa foi executada em premium sem confirmacao explicita do usuario.",
-        "Se o usuario mantiver um modelo inferior, quebrar a etapa em partes menores quando possivel e registrar o risco."
+        "Usar quando a etapa realmente exigir raciocinio mais profundo, sintese dificil ou navegacao grande entre arquivos.",
+        "Declarar por que a etapa saiu do economico/balanceado.",
+        "Nunca presumir que a troca foi feita; sempre pedir mudanca manual e aguardar resposta."
       ]
     },
     "premium-maximum-governance": {
       "applies_to": [
-        "security",
-        "payments",
+        "auth",
+        "seguranca",
+        "pagamentos",
         "multi-tenant",
-        "compliance",
-        "sensitive-upgrade"
+        "upgrade sensivel",
+        "mudanca arquitetural sensivel"
       ],
       "preferred_model_order": [
-        "highest-trust-available-model",
-        "premium-reasoning-model-or-equivalent"
+        "premium-maximum-reliability-model-or-equivalent",
+        "best-available-high-reasoning-model-with-user-confirmation"
       ],
       "reasoning_effort": "high",
       "verbosity": "high",
-      "premium_required": true,
-      "economy_viable": false,
       "rules": [
-        "Usar quando a etapa for critica e qualquer erro puder causar alto risco tecnico, financeiro ou de conformidade.",
-        "Exigir checkpoint obrigatorio mesmo quando o usuario preferir manter o modelo atual.",
-        "Registrar operador responsavel e observacoes claras quando a recomendacao premium for recusada."
+        "Usar quando o risco tecnico ou de negocio justificar premium com governanca maxima.",
+        "Registrar explicitamente que a etapa e sensivel/critica.",
+        "Se o usuario mantiver um modelo inferior, registrar a decisao e as limitacoes antes de seguir."
+      ]
+    },
+    "cost-optimized-existing-project-scan": {
+      "applies_to": [
+        "existing-project",
+        "project-discovery",
+        "design-discovery",
+        "token-extraction",
+        "visual-audit"
+      ],
+      "preferred_model_order": [
+        "small-mini-or-equivalent-available-model",
+        "nano-or-equivalent-for-trivial-classification-only"
+      ],
+      "reasoning_effort": "none-to-low",
+      "verbosity": "low",
+      "rules": [
+        "Priorizar leitura objetiva de arquivos e configuracoes com janelas menores por lote.",
+        "Nao usar modelo premium/frontier nesta etapa se a tarefa for apenas inventario, extracao ou classificacao.",
+        "Subir para tier medium apenas se houver conflito, ambiguidade estrutural, risco tecnico ou sintese multi-modulo relevante.",
+        "Manter a mesma governanca, os mesmos checkpoints e a mesma precisao factual."
       ]
     }
   },
-  "fallback": {
-    "manual-model-checkpoint": "wait-for-user-decision",
-    "fixed-model": "keep-and-warn",
-    "host-native-routing": "record-host-delegation"
+  "tier_to_profile": {
+    "light": "economy-fast",
+    "medium": "balanced-general",
+    "heavy": "premium-reasoning",
+    "critical": "premium-maximum-governance"
   },
-  "audit_fields": [
+  "audit_fields_required": [
     "stage_name",
     "task_tier",
     "suggested_model_profile",
@@ -186,5 +198,10 @@
     "user_kept_current_model",
     "operator_action_required",
     "notes"
-  ]
+  ],
+  "fallback": {
+    "manual-model-checkpoint": "wait-for-user-or-keep-current-with-risk-log",
+    "fixed-model": "keep-and-warn-with-explicit-user-confirmation",
+    "host-native-routing": "delegate-to-host-and-log-user-decision"
+  }
 }

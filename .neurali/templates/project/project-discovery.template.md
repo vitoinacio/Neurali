@@ -53,6 +53,18 @@
 - checklist aplicada:
 - oportunidade de brand-safe redesign:
 
+## Modelo por etapa
+- host/IDE:
+- modo de politica de modelo:
+- etapa inicial:
+- task_tier:
+- suggested_model_profile:
+- suggested_model_label:
+- reason_for_suggestion:
+- premium_required:
+- economy_viable:
+- decisao do usuario:
+
 ## README e docs
 - status:
 - recomendacoes:

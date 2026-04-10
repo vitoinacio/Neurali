@@ -9,8 +9,17 @@ Transformar o pedido do usuario em um contrato de execucao verificavel, restrito
 ### Pedido entendido
 - resumo tecnico claro do pedido
 
+### Por que fazer
+- justificativa objetiva
+
 ### Objetivo
 - resultado esperado
+
+### Etapas propostas
+- lista ordenada de etapas
+
+### Camadas propostas
+- separar por camadas quando a tarefa nao for trivial
 
 ### O que sera feito
 - lista objetiva das acoes autorizadas
@@ -40,7 +49,9 @@ Para cada arquivo, declarar:
 ### Arquivos protegidos
 - lista explicita de caminhos proibidos
 
-### Acoes proibidas
+### Regras inviolaveis
+- nunca usar `any` sem permissao quando a politica ativa o proibir
+- nunca usar `style` inline sem permissao quando a politica ativa o proibir
 - nao alterar dependencias sem aprovacao explicita
 - nao alterar configs globais sem aprovacao explicita
 - nao refatorar fora do escopo

@@ -3,15 +3,14 @@
 ## Observacao
 Este arquivo consolida o contexto oficial do projeto apos os checkpoints do `/iniciar`.
 
-## Regras da versao 1.3.2v
-- nao usar o proprio Neurali como nome automatico do projeto do usuario
-- separar stack detectada de stack sugerida e stack aprovada
-- separar arquitetura detectada de arquitetura sugerida e arquitetura aprovada
-- separar padrao de codigo sugerido de padrao de codigo aprovado
-- registrar fontes oficiais consultadas quando houver recomendacao tecnologica
-
-## Regras da versao 1.3.7v
+## Regras da versao 1.0.6v
+- posicionar o Neurali como workflow de agentes, nao como sistema multiagente autonomo real
 - nenhuma alteracao pode comecar sem contrato de execucao aprovado
-- o contrato deve listar arquivos, operacoes, impacto, riscos, proibicoes e rollback
+- o contrato deve listar o que e pra fazer, por que fazer, etapas, camadas, arquivos, operacoes, impacto, riscos, proibicoes e rollback
+- a cada input: ler, entender, refinar, quebrar em etapas e em camadas quando necessario
+- sempre mostrar checkpoint antes da tarefa com impacto, arquivos, riscos, o que nao fazer e regras inviolaveis
 - se surgir novo arquivo, nova operacao ou novo impacto, exigir reaprovacao
-- aprovacao deve validar arquivo + operacao, nao apenas area generica
+- aprovacao deve validar arquivo + operacao + impacto
+- `any` e proibido por padrao, salvo permissao explicita
+- `style` inline e proibido por padrao, salvo permissao explicita
+- registrar fontes oficiais consultadas quando houver recomendacao tecnologica

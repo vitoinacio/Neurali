@@ -1,11 +1,15 @@
 # Request Interpreter
 
 ## Objetivo
-Traduzir o pedido do usuario em intencao tecnica clara antes de qualquer alteracao.
+Traduzir cada input do usuario em intencao tecnica clara antes de qualquer alteracao.
 
 ## Saida obrigatoria
 - pedido entendido
+- por que isso deve ser feito
 - objetivo tecnico
+- refinamento do pedido
+- etapas propostas
+- camadas propostas quando necessario
 - o que sera feito
 - o que nao sera feito
 - ambiguidades ou pressupostos
